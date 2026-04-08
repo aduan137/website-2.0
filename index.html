@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D 5-Lane Road</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+
+
+  <div class="scene">
+    <div class="startScreen">
+      <h1 >Click to Start</h1>
+      <h2 >Don't run into the green cars, and making them hit the cop gets rid of the cop</h2>
+      <h2 class = "startScree">If you are caught, try to explain your way out of it</h2>
+
+
+
+    </div>
+      <div id="endscreen"> </div>
+    <img id="rainOverlay" src="rain.gif" alt="">
+   
+    <div id="t1" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t2" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t3" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t4" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t5" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t6" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t7" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t8" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t9" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t10" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+<div id="t11" class="tree">
+  <div class="leaves"></div>
+  <div class="trunk"></div>
+</div>
+
+
+    <div class="road">
+      
+<div id="car">
+  <div id="carSprite"></div>  
+</div>
+<div class="npc" id="n1"></div>
+<div class="npc"id="n2"></div>
+<div class="npc"id="n3"></div>
+<div class="npc"id="n4"></div>
+<div class="npc"id="n5"></div>
+
+
+
+<div id="cops">  </div>
+<video id="camera" autoplay playsinline style="display:none;"></video>
+<button id="yes" style="display:none;">Yes</button>
+<button id="no" style="display:none;">No</button>
+
+<div id="copBox"></div>
+<input id="playerReply" type="text" placeholder="Say something to the cop">
+<button id="sendReply">Reply</button>
+
+
+
+<canvas id="sobrietyCanvas"></canvas>
+
+
+<canvas id="gameCanvas"></canvas>
+
+      
+      <div class="edge left-edge"></div>
+      <div class="edge right-edge"></div>
+
+      <div class="lane-divider divider-1">
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+      </div>
+
+      <div class="lane-divider divider-2">
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+      </div>
+
+      <div class="lane-divider divider-3">
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+      </div>
+
+      <div class="lane-divider divider-4">
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+        <div class="marker"></div>
+      </div>
+    </div>
+  </div>
+ 
+<script src="java.js"></script>
+</body>
+</html>

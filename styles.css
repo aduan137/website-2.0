@@ -1,0 +1,554 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --road-speed: 0.7s;
+  --npc-speed: 3.4s;
+}
+
+body {
+  overflow: hidden;
+  background: #87ceeb;
+  font-family: Arial, sans-serif;
+}
+#endscreen{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("gameover.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-color: red;
+  display: none;
+  z-index: 9999999999999;
+}
+
+.startScreen{
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px;
+  z-index: 99999;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.startScreen h1{
+  font-size: 48px;
+  margin: 0;
+}
+
+.startScreen h2{
+  font-size: 22px;
+  font-weight: normal;
+  margin: 0;
+  max-width: 900px;
+  line-height: 1.4;
+}
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+ background: radial-gradient(ellipse 180% 90% at 50% 100%, #76cb63 0 55%, #87ceeb 55% 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.road {
+  position: relative;
+  width: 30%;
+  height: 50vh;
+  background:#3A3A3C;
+  
+  z-index: 2;
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #fff;
+  z-index: 2;
+}
+
+.left-edge {
+  left: 0;
+}
+
+.right-edge {
+  right: 0;
+}
+
+.lane-divider {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100%;
+}
+
+.divider-1 {
+  left: 20%;
+}
+
+.divider-2 {
+  left: 40%;
+}
+
+.divider-3 {
+  left: 60%;
+}
+
+.divider-4 {
+  left: 80%;
+}
+
+#rainOverlay{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+  opacity: 0.5;
+}
+
+.marker {
+  top: 0%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 20px;
+  background: #fff;
+  border-radius: 2px;
+  animation: moveDown var(--road-speed) linear infinite;
+}
+
+.marker:nth-child(1) {
+  
+  animation-delay: 0s;
+}
+
+.marker:nth-child(2) {
+ 
+  animation-delay: calc(var(--road-speed) / 6 * -1);
+}
+
+.marker:nth-child(3) {
+
+  animation-delay: calc(var(--road-speed) / 6 * -2);
+}
+
+.marker:nth-child(4) {
+  
+  animation-delay: calc(var(--road-speed) / 6 * -3);
+}
+
+.marker:nth-child(5) {
+  
+  animation-delay: calc(var(--road-speed) / 6 * -4);
+}
+
+.marker:nth-child(6) {
+  
+  animation-delay: calc(var(--road-speed) / 6 * -5);
+}
+
+.tree {
+  
+  position: absolute;
+  width: 100px;
+  height: 200px;
+  z-index: 1;
+  transform-origin: center 75%;
+  animation: treeDownGrow var(--road-speed) linear infinite;
+}
+
+.leaves {
+  width: 100px;
+  height: 100px;
+  background: green;
+  border-radius: 50%;
+}
+
+.trunk {
+  width: 40px;
+  height: 100px;
+  background: brown;
+  margin: 0 auto;
+}
+
+#t1 {
+  left: 6%;
+  top: 31%;
+  animation-delay: 0s;
+}
+
+#t2 {
+  left: 16%;
+top: 28%;
+  animation-delay: calc(var(--road-speed) / 2 * -1);
+}
+
+#t3 {
+  right: 8%;
+ top: 31%;
+  animation-delay: calc(var(--road-speed) / 4 * -1);
+}
+
+#t4 {
+  right: 18%;
+top: 29%;
+  animation-delay: calc(var(--road-speed) / 4 * -5);
+}
+
+#t5 {
+  left: 2%;
+  top: 30%;
+  animation-delay: calc(var(--road-speed) / 4 * -2);
+}
+
+#t6 {
+  left: 10%;
+  top: 29%;
+  animation-delay: calc(var(--road-speed) / 8 * -15);
+}
+
+#t7 {
+  left: 22%;
+  top: 28%;
+  animation-delay: calc(var(--road-speed) / 8 * -5);
+}
+
+#t8 {
+  right: 3%;
+  top: 29%;
+  animation-delay: calc(var(--road-speed) / 8 * -7);
+}
+
+#t9 {
+  right: 12%;
+  top: 29%;
+  animation-delay: calc(var(--road-speed) / 8 * -1);
+}
+
+#t10 {
+  right: 24%;
+  top: 29%;
+  animation-delay: calc(var(--road-speed) / 8 * -6);
+}
+
+#t11 {
+  left: 14%;
+  top: 29%;
+  animation-delay: calc(var(--road-speed) / 8 * -10);
+}
+
+@keyframes moveDown {
+  from {
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    transform: translateX(-50%) translateY(80vh);
+  }
+}
+
+
+@keyframes treeDownGrow {
+  0% {
+    transform: translateY(0) scale(0.08);
+    opacity: 0;
+  }
+  5% {
+    transform: translateY(9vh) scale(0.5);
+    opacity: 0.7;
+  }
+  10% {
+    transform: translateY(9vh) scale(0.5);
+    opacity: 1;
+  }
+ 
+  100% {
+    transform: translateY(115vh) scale(1);
+    opacity: 1;
+  }
+}
+
+#copBox {
+  display:none;
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  min-height: 60px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  border: none;
+  border-radius: 0;
+  z-index: 30;
+}
+#cops{
+  position: absolute;
+  left: 44%;
+  bottom: 1vh;
+  display: none;
+  transition: left 0.2s ease;
+  width: 4vw;
+  height: 6vw;
+  background-image: url("cops.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 10;
+
+  animation: copAdvance 4s linear forwards;
+  animation-play-state: paused;
+}
+
+@keyframes copAdvance {
+  from {
+    bottom: 1vh;
+  }
+  to {
+    bottom: 14vh;
+  }
+}
+@keyframes copBackward {
+  from {
+    top: var(--cop-top);
+  }
+  to {
+    top: calc(var(--cop-top) + 180px);
+  }
+}
+
+#camera{
+  position: fixed;
+  top: 25%;
+  left: 25%;
+  width: 50vw;
+  height: 50vh;
+  display: none;
+  object-fit: cover;
+  z-index: 9999;
+  background: black;
+  border: 4px solid white;
+  border-radius: 12px;
+}
+
+
+#car {
+  position: absolute;
+  left: 44%;
+  bottom: 16vh;
+  
+  transition: left 0.2s ease;
+  width: 4vw;
+  height: 4vw;
+ 
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 10;
+}
+#carSprite {
+  position: absolute;
+  inset: 0;
+  background-image: url("image.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.npc{
+  position: absolute;
+  left: 44%;
+  bottom: 47vh;
+  
+  transition: left 0.2s ease;
+  width: 4vw;
+  height: 4vw;
+ background-image: url("image2.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 10;
+  animation: npcDown var(--npc-speed) linear infinite;
+
+
+}
+
+#yes,
+#no {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 14px 28px;
+  font-size: 20px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  z-index: 50;
+}
+
+#yes {
+  left: 42%;
+  transform: translate(-100%, -50%);
+}
+
+#no {
+  left: 58%;
+  transform: translate(0, -50%);
+}
+
+#playerReply {
+  position: absolute;
+  display:none;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  width: 70%;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  z-index: 30;
+}
+
+#sendReply {
+  display: none;
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  border: none;
+  border-radius: 0;
+  background: black;
+  color: white;
+  cursor: pointer;
+  z-index: 30;
+}
+
+
+
+@keyframes npcDown {
+  0% {
+    top: -20vh;
+    opacity: 0;
+  }
+
+  11% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  
+
+  100% {
+    top: 100vh;
+    opacity: 1;
+  }
+}
+
+@keyframes npcDownNight {
+  0% {
+    top: -20vh;
+    opacity: 0;
+  }
+
+  11% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.6;
+  }
+
+  
+
+  100% {
+    top: 100vh;
+    opacity: 1;
+  }
+}
+
+
+
+#gameCanvas {
+  position: absolute;
+  top:20;
+  inset: 8% 12%;
+  width: 76%;
+  height: 78%;
+  display: none;
+  z-index: 50;
+  cursor: crosshair;
+  background: transparent;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
